@@ -5,17 +5,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.check import REQUIRED, ROOT, check
+from scripts.check import ROOT, check
 
 
 class CheckTest(unittest.TestCase):
     def test_repository_integrity_and_rejected_damage(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for relative in REQUIRED:
-                destination = root / relative
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT / relative, destination)
+            shutil.copytree(
+                ROOT, root, dirs_exist_ok=True,
+                ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__"),
+            )
             self.assertEqual(check(root), [])
             cases = (
                 ("README.md", "[missing](missing.md)\n"),
