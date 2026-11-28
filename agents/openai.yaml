@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex 后端工程规范"
+  short_description: "按实际风险规范后端设计、验证与交付，保持清晰边界和简单实现，避免过度治理"
+  default_prompt: "使用 $codex-backend-engineering-discipline 完成本次后端任务，按实际影响选择门禁并报告验证证据。"
